@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./tracker.css">  
+</head>
+  <body>
+    <div class="header m-0">
+        <p>Expense <br>
+        Tracker 
+    <img src="./spending.png" alt="Logo" width="35px" height="35px"/></p>
+    </div>
+    <div class="input-forms">
+         <div class="form-floating inputs">
+            <input type="date" class="form-control dateInput" id="floatingInput" placeholder="Name Here" !required>
+            <label for="floatingInput">Date</label>
+        </div>
+        <div class="form-floating inputs">
+                <input type="number" class="form-control amountInput" id="floatingAmount" placeholder="Amount Here" !required>
+                <label for="floatingAmount">Amount (₹)</label>
+        </div>
+         <select class="form-select inputs transactionType" aria-label="Default select example">
+            <option selected>Transaction Type</option>
+            <option value="Income">Income</option>
+            <option value="Expense">Expense</option>
+            </select>
+        <button class="addButton" onclick="addRow()">+</button>
+    </div>
+    <div class="cards mt-2">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Total Income
+                    <img src="./income.png" alt="Logo" width="25px" height="25px"/>
+
+                </h5>
+                <h1>
+                       <img src="./rupee.png" alt="Logo" width="35px" height="35px"/>
+                       <span id="totalIncome" class="m-0">0</span>
+                    </h1>
+                
+                
+            </div>
+        </div>
+         <div class="card" >
+            <div class="card-body">
+                <h5 class="card-title">Total Expense
+                    <img src="./expense.png" alt="Logo" width="25px" height="25px"/>
+                
+                </h5>
+                <h1>
+                       <img src="./rupee.png" alt="Logo" width="35px" height="35px"/>
+                       <span id="totalExpense" class="m-0">0</span>
+                    </h1>
+                
+                
+            </div>
+        </div>
+         <div class="card">
+            <div class="card-body">
+                <h5 class="card-title m-0">Net Balance 
+                    <img src="./balance.png" alt="Logo" width="35px" height="35px"/>
+                </h5>
+                    <h1 class="m-0">
+                       <img src="./rupee.png" alt="Logo" width="35px" height="35px"/>
+                       <span id="netBalance" class="m-0">0</span>
+                    </h1>
+                
+            </div>
+        </div>
+    </div>
+    <table class="tab-content" id="table">
+        <tr class="tab-header">
+            <th>Amount</th>
+            <th>Transaction Type</th>
+            <th>Transaction Date</th>
+            <th>Action</th>
+        </tr>
+        <tr>
+            <td>499</td>
+            <td>Expense</td>
+            <td>2024-06-01</td>
+            <td>
+                <button class="btn btn-danger action-delete" type="button">
+                    <img src="./trash.png" alt="" width="30px" height="30px"/>
+                </button>
+            </td>
+            
+    </table>
+    <script>
+
+        let table = document.getElementById("table");
+        console.log("Line 102: ", table);
+
+        function addRow(){
+            let date = document.getElementsByClassName("dateInput")[0].value;
+            let amount = document.getElementsByClassName("amountInput")[0].value;
+            let transactionType = document.getElementsByClassName("transactionType")[0].value;
+
+            if(date == "" || amount == "" || transactionType == "Transaction Type"){
+                alert("Please fill all the fields");
+                return;
+            }
+           
+            let row = document.createElement("tr");
+
+            let amountCell = document.createElement("td");
+            amountCell.innerText = amount;
+
+            let transactionTypeCell = document.createElement("td");
+            transactionTypeCell.innerText = transactionType;
+
+            let dateCell = document.createElement("td");
+            dateCell.innerText = date;
+
+            let binCell = document.createElement("td");
+
+            let deleteButton = document.createElement("button");
+            let binImage = document.createElement("img");
+            binImage.src = "./trash.png";
+            binImage.alt = "";
+            deleteButton.type = "button";
+            deleteButton.classList.add('action-delete', 'btn', 'btn-danger');
+            deleteButton.appendChild(binImage);
+            binImage.width = 30;
+            binImage.height = 30;
+            deleteButton.addEventListener("click", function() {
+                table.removeChild(row);
+            });
+
+
+            binCell.appendChild(deleteButton);
+            
+
+            console.log("Line 124: ", dateCell, amountCell, transactionTypeCell);
+
+            row.appendChild(amountCell);
+            row.appendChild(transactionTypeCell);
+            row.appendChild(dateCell);
+            row.appendChild(binCell);
+
+            table.appendChild(row);
+
+            let totalIncome = document.getElementById("totalIncome").innerText;
+            let totalExpense = document.getElementById("totalExpense").innerText;
+            let netBalance = document.getElementById("netBalance").innerText;
+            
+            if(transactionType == "Income"){
+                if(totalIncome == '0'){
+                    document.getElementById("totalIncome").innerText = amount;
+                }
+                else{
+                    document.getElementById('totalIncome').innerText = parseInt(totalIncome) + parseInt(amount);
+                }
+                if(netBalance == '0'){
+                    document.getElementById("netBalance").innerText= amount;
+                }else{
+                    document.getElementById("netBalance").innerText = parseInt(netBalance) + parseInt(amount);
+                }
+            }else if(transactionType == "Expense"){
+                if(totalExpense == '0'){
+                    document.getElementById("totalExpense").innerText = amount;
+                }else{
+                   document.getElementById("totalExpense").innerText =parseInt(totalExpense) + parseInt(amount); 
+                }
+                if(netBalance == '0'){
+                    document.getElementById("netBalance").innerText= - amount;
+                }else{ 
+                    document.getElementById("netBalance").innerText = parseInt(netBalance) -parseInt(amount);
+                }
+            }
+        }
+        
+   </script>
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>  
+</body>
+</html>
